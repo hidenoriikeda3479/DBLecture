@@ -18,19 +18,54 @@ namespace DBLecture
         private void Form1_Load(object sender, EventArgs e)
         {
             // DBの住所を入力
-            DatabaseHelper dbHelper = new DatabaseHelper(@"Data Source=DESKTOP-E7RDM0S\MSSQLSERVER1;Initial Catalog=DbSqlTraining;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;");
+            DatabaseHelper dbHelper = new DatabaseHelper(@"Data Source=C241;Initial Catalog=DbSqlTraining;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;");
 
             // 接続を開始
             var connection = dbHelper.OpenConnection();
 
             // SQLを入力
-            string sql = "SELECT * FROM Users;";
+            string sql = "SELECT * FROM Products;";
 
             // SQLを実行
             DataTable employeeData = dbHelper.ExecuteQuery(connection, sql);
 
             // 取得結果を画面に表示
             dataGridView1.DataSource = employeeData;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+            // DBの住所を入力
+            DatabaseHelper dbHelper = new DatabaseHelper(@"Data Source=C241;Initial Catalog=DbSqlTraining;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;");
+
+            // 接続を開始
+            var connection = dbHelper.OpenConnection();
+
+            // SQLを入力
+            string sql = "SELECT * FROM Products WHERE 1 = 1";
+            if (textBox1.Text != "")
+            {
+                sql += " AND ProductName =" + "'" + textBox1.Text + "'";
+                // string.Format(" AND ProductName = '{0}'", textBox1.Text);
+            }
+
+            if (textBox2.Text != "")
+            {
+                sql += " AND Price =" + "'" + textBox2.Text + "'";
+            }
+
+            // SQLを実行
+            DataTable employeeData = dbHelper.ExecuteQuery(connection, sql);
+
+            // 取得結果を画面に表示
+            dataGridView1.DataSource = employeeData;
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form2 F2 = new Form2();
+            F2.ShowDialog();
         }
     }
 }
