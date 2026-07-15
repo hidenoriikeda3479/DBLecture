@@ -35,6 +35,7 @@
             label2 = new Label();
             textBox2 = new TextBox();
             button2 = new Button();
+            button3 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -47,10 +48,12 @@
             dataGridView1.RowHeadersWidth = 82;
             dataGridView1.Size = new Size(1300, 532);
             dataGridView1.TabIndex = 0;
+            dataGridView1.CellDoubleClick += dataGridView1_CellDoubleClick;
+            
             // 
             // button1
             // 
-            button1.Location = new Point(844, 12);
+            button1.Location = new Point(690, 12);
             button1.Name = "button1";
             button1.Size = new Size(150, 46);
             button1.TabIndex = 1;
@@ -77,7 +80,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(429, 15);
+            label2.Location = new Point(387, 18);
             label2.Name = "label2";
             label2.Size = new Size(62, 32);
             label2.TabIndex = 4;
@@ -85,14 +88,14 @@
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(550, 15);
+            textBox2.Location = new Point(455, 15);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(200, 39);
             textBox2.TabIndex = 5;
             // 
             // button2
             // 
-            button2.Location = new Point(1089, 12);
+            button2.Location = new Point(879, 12);
             button2.Name = "button2";
             button2.Size = new Size(150, 46);
             button2.TabIndex = 6;
@@ -100,11 +103,22 @@
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
+            // button3
+            // 
+            button3.Location = new Point(1104, 15);
+            button3.Name = "button3";
+            button3.Size = new Size(150, 46);
+            button3.TabIndex = 7;
+            button3.Text = "更新";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1305, 610);
+            Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(textBox2);
             Controls.Add(label2);
@@ -130,5 +144,6 @@
         private Label label2;
         private TextBox textBox2;
         private Button button2;
+        private Button button3;
     }
 }

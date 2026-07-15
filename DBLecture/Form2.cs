@@ -30,13 +30,14 @@ namespace DBLecture
             string price = textBox2.Text;
             string sql;
 
-            if (string.IsNullOrWhiteSpace(name) || !decimal.TryParse(price, out decimal PPrice))
+            if (string.IsNullOrWhiteSpace(name) || !decimal.TryParse(price, out decimal _))
             {
                 MessageBox.Show("未入力の項目があります");
                 return;
             }
             else
-            {                 // SQL文を入力
+            {                
+                // SQL文を入力
                 sql = $"INSERT INTO Products (ProductName, Price,IsActive) VALUES ('{name}',{price},";
                 // チェックボックスの状態を確認して、SQL文に追加
                 if (checkBox1.Checked)

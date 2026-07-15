@@ -67,5 +67,23 @@ namespace DBLecture
             Form2 F2 = new Form2();
             F2.ShowDialog();
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Form3 F3 = new Form3(1);
+            F3.ShowDialog();
+        }
+
+
+
+        private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex != -1)
+            {
+                int value = (int)dataGridView1.Rows[e.RowIndex].Cells["ProductId"].Value;
+                Form3 F3 = new Form3(value);
+                F3.ShowDialog();
+            }
+        }
     }
 }
