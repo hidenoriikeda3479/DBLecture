@@ -24,23 +24,53 @@ namespace DBLecture
             // 接続を開始
             var connection = dbHelper.OpenConnection();
 
-            // SQLを入力
 
+            // 商品名と価格を取得
             string name = textBox1.Text;
             string price = textBox2.Text;
+            string sql;
 
-            string sql = $"INSERT INTO Products (ProductName, Price,IsActive) VALUES ('{name}',{price},";
-            if (checkBox1.Checked)
+            if (string.IsNullOrWhiteSpace(name) || !decimal.TryParse(price, out decimal PPrice))
             {
-                sql += "1)"; 
+                MessageBox.Show("未入力の項目があります");
+                return;
             }
             else
-            {
-                sql += "0)";
+            {                 // SQL文を入力
+                sql = $"INSERT INTO Products (ProductName, Price,IsActive) VALUES ('{name}',{price},";
+                // チェックボックスの状態を確認して、SQL文に追加
+                if (checkBox1.Checked)
+                {
+                    sql += "1)";
+                }
+                else
+                {
+                    sql += "0)";
+                }
             }
+
+                // SQL文を入力
+                //string sql = $"INSERT INTO Products (ProductName, Price,IsActive) VALUES ('{name}',{price},";
+
+            // チェックボックスの状態を確認して、SQL文に追加
+            //if (checkBox1.Checked)
+            //{
+           //     sql += "1)"; 
+           // }
+           // else
+           // {
+           //     sql += "0)";
+           // }
+
+
             // SQLを実行
+            // if (!string.IsNullOrWhiteSpace(name) || !decimal.TryParse(price, out decimal PPrice))
+            // {messageBox.Show("未入力の項目があります");
+            // return;}
+            // else 
             int employeeData = dbHelper.ExecuteNonQuery(connection, sql);
 
+            // 登録完了通知
             MessageBox.Show("登録完了");
 
         }
