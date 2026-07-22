@@ -30,7 +30,7 @@ namespace DBLecture
             string price = textBox2.Text;
             string sql;
 
-            if (string.IsNullOrWhiteSpace(name) || !decimal.TryParse(price, out decimal _))
+            if (string.IsNullOrEmpty(name) || !decimal.TryParse(price, out decimal _))
             {
                 MessageBox.Show("未入力の項目があります");
                 return;

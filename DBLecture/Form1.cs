@@ -17,73 +17,34 @@ namespace DBLecture
         /// <param name="e"></param>
         private void Form1_Load(object sender, EventArgs e)
         {
-            // DBの住所を入力
-            DatabaseHelper dbHelper = new DatabaseHelper(@"Data Source=C241;Initial Catalog=DbSqlTraining;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;");
-
-            // 接続を開始
-            var connection = dbHelper.OpenConnection();
-
-            // SQLを入力
-            string sql = "SELECT * FROM Products;";
-
-            // SQLを実行
-            DataTable employeeData = dbHelper.ExecuteQuery(connection, sql);
-
-            // 取得結果を画面に表示
-            dataGridView1.DataSource = employeeData;
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-            // DBの住所を入力
-            DatabaseHelper dbHelper = new DatabaseHelper(@"Data Source=C241;Initial Catalog=DbSqlTraining;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;");
-
-            // 接続を開始
-            var connection = dbHelper.OpenConnection();
-
-            // SQLを入力
-            string sql = "SELECT * FROM Products WHERE 1 = 1";
-            if (textBox1.Text != "")
-            {
-                sql += " AND ProductName =" + "'" + textBox1.Text + "'";
-                // string.Format(" AND ProductName = '{0}'", textBox1.Text);
-            }
-
-            if (textBox2.Text != "")
-            {
-                sql += " AND Price =" + "'" + textBox2.Text + "'";
-            }
-
-            // SQLを実行
-            DataTable employeeData = dbHelper.ExecuteQuery(connection, sql);
-
-            // 取得結果を画面に表示
-            dataGridView1.DataSource = employeeData;
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            Form2 F2 = new Form2();
-            F2.ShowDialog();
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            Form3 F3 = new Form3(1);
-            F3.ShowDialog();
+            ShowPage(new UserControl2());
         }
 
 
 
-        private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        
+
+        // 右側パネルの中身を入れ替える関数
+        private void ShowPage(Control page)
         {
-            if (e.RowIndex != -1)
-            {
-                int value = (int)dataGridView1.Rows[e.RowIndex].Cells["ProductId"].Value;
-                Form3 F3 = new Form3(value);
-                F3.ShowDialog();
-            }
+            // 1. 今右側パネルに表示されている古い画面をクリアする
+            panel2.Controls.Clear();
+
+            // 2. 新しい画面のサイズを右側パネルにぴったり合わせる
+            page.Dock = DockStyle.Fill;
+
+            // 3. 右側パネルに新しい画面を追加する
+            panel2.Controls.Add(page);
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            ShowPage(new UserControl2());
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            ShowPage(new UserControl1());
         }
     }
 }

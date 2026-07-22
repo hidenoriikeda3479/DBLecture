@@ -11,7 +11,7 @@ namespace DBLecture
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1 ()); //ここをログイン画面に変える
+            Application.Run(new Form5 ()); //ここをログイン画面に変える
         }
     }
 }
