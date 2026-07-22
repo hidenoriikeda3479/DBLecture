@@ -30,10 +30,10 @@ namespace DBLecture
             string sql = $"SELECT COUNT(*) FROM Employees WHERE 1 = 1 AND Email = '{textBox1.Text}' AND Password = '{textBox2.Text}'";
 
             // SQLを実行
-            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(sql, connection);
+            DataTable employeeData = dbHelper.ExecuteQuery(connection, sql);
 
             // 結果を取得
-            int count = (int)command.ExecuteScalar();
+            int count = (int)employeeData.Rows[0][0];
 
             //ログイン管理
             if (count == 0)
